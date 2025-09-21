@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Movie Review & Rating Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div>
+          <h1>Movie Review & Rating Platform</h1>
+          <div class="small">Search movies, rate, and save reviews locally (LocalStorage)</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="searchInput" type="text" placeholder="Search movies (e.g. Dune, RRR, Inception)" />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <!-- Tabs for categories -->
+      <nav class="tabs">
+        <button id="tabRecent" class="active">Recent Movies</button>
+        <button id="tabTelugu">Telugu Movies</button>
+      </nav>
+    </header>
+
+    <div id="message" class="small"></div>
+
+    <div class="section-title" id="homeTitle">Recent Movies</div>
+    <div id="grid" class="grid"></div>
+
+    <div class="section-title">Saved Reviews (from LocalStorage)</div>
+    <div id="savedList" class="grid"></div>
+
+    <footer>Built with OMDb API • Data stored locally in your browser</footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="dialog" role="dialog">
+      <div id="mdPoster" class="md-poster"></div>
+      <div class="md-content">
+        <div class="md-title" id="mdTitle">Title</div>
+        <div class="small" id="mdInfo">Year • Runtime • Genre</div>
+        <div class="md-overview" id="mdOverview">Overview</div>
+
+        <div class="info-grid">
+          <div class="info-card"><strong>Director</strong><br><span id="mdDirector"></span></div>
+          <div class="info-card"><strong>Actors</strong><br><span id="mdActors"></span></div>
+          <div class="info-card"><strong>Genre</strong><br><span id="mdGenre"></span></div>
+          <div class="info-card"><strong>IMDb Rating</strong><br><span id="mdRating"></span></div>
+          <div class="info-card"><strong>Box Office</strong><br><span id="mdBoxOffice"></span></div>
+          <div class="info-card"><strong>Awards</strong><br><span id="mdAwards"></span></div>
+        </div>
+
+        <div class="stars">
+          <div id="avgRating" class="rating-badge">--</div>
+          <div id="starInput">
+            <i data-star="1" class="fa-regular fa-star"></i>
+            <i data-star="2" class="fa-regular fa-star"></i>
+            <i data-star="3" class="fa-regular fa-star"></i>
+            <i data-star="4" class="fa-regular fa-star"></i>
+            <i data-star="5" class="fa-regular fa-star"></i>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <input id="reviewerName" type="text" placeholder="Your name (optional)">
+          <button id="saveReview">Rate & Review</button>
+        </div>
+        <textarea id="reviewText" placeholder="Write your review... (optional)"></textarea>
+
+        <div class="reviews" id="reviewsList"></div>
+
+        <div style="margin-top:auto;display:flex;justify-content:flex-end;">
+          <button id="closeModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
